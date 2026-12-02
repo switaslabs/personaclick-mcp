@@ -1,0 +1,16 @@
+personaclick-mcp — PersonaClick için resmi olmayan MCP sunucusu
+Telif hakkı (c) 2026 Switas Consultancy — https://switas.com
+
+Bu proje Switas Consultancy (https://switas.com) tarafından geliştirilmekte ve
+sürdürülmektedir. Bağımsız bir topluluk entegrasyonudur; PersonaClick'in resmi
+ürünü değildir ve PersonaClick tarafından onaylanmamıştır.
+
+Üçüncü taraf içerikler
+----------------------
+- "PersonaClick" adı sahibinin markasıdır ve burada yalnızca bu entegrasyonun
+  PersonaClick API'siyle ilişkisini belirtmek için kullanılmıştır. PersonaClick
+  logosu kullanılmamıştır.
+
+- catalog/personaclick-endpoints.json, herkese açık PersonaClick API
+  dokümantasyonundan (https://reference-api.personaclick.com) elle derlenmiş bir
+  uç nokta özetidir. Parametre açıklamaları Türkçeye uyarlanmıştır.
