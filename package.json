@@ -11,6 +11,8 @@
     "dist",
     "catalog",
     "README.md",
+    "SECURITY.md",
+    "CHANGELOG.md",
     "LICENSE",
     "NOTICE"
   ],

@@ -1,0 +1,19 @@
+# Değişiklik Günlüğü
+
+**personaclick-mcp** ([Switas Consultancy](https://switas.com)) projesindeki önemli değişiklikler bu dosyada listelenir.
+
+## [Yayımlanmadı]
+
+### Eklenenler
+
+- İlk sürüm. Geliştiren: Switas Consultancy (https://switas.com). PersonaClick için resmi olmayan bir entegrasyondur.
+- PersonaClick REST API'sindeki 47 uç noktayı kapsayan katalog (`catalog/personaclick-endpoints.json`); yükleme sırasında doğrulanır.
+- REST istemcisi: `shop_id`/`shop_secret` ekleme, sorgu/form/JSON gövdeleri, `/init` ile anonim ziyaretçi oturumu, 429 ve geçici hatalarda yeniden deneme, Türkçe hata mesajları, yazma isteklerinde `stream=mcp`.
+- Genel araçlar: `personaclick_server_info` (canlı bağlantı testiyle), `personaclick_search_endpoints`, `personaclick_describe_endpoint`, `personaclick_call_endpoint`.
+- Hazır okuma araçları: arama, toplu arama denetimi, sonuçsuz aramalar (yeniden kontrol ile), öneri bloğu önizleme, ürün bilgisi ve sayaçları, gösterilemeyen ürünler, kategori ağacı, müşteri profili, NPS özeti, stok/fiyat bildirimi talebi, abonelik hareketleri.
+- Hazır yazma araçları: segment üyeliği, abonelik izinleri, e-posta olayı bildirimi, suppressed listesi, kitle importu, kategori importu, NPS yanıtı, CRM iletişim kaydı.
+- Yazma işlemlerinde varsayılan önizleme (dryRun), işlem sonrası doğrulama okuması, geri alma bilgisi ve toplu işlemlerde otomatik parçalama (`PERSONACLICK_MAX_BATCH`).
+- Beş seviyeli risk politikası (read / write / destructive / external / sensitive) ve `confirm` onayı; kitle importunda abonelik bayrakları için ek izin.
+- Kişisel verilerin maskelenmesi (`PERSONACLICK_MASK_PERSONAL_DATA`), `shop_secret`'ın tüm çıktılardan temizlenmesi.
+- Vercel'de uzak çalışma modu: çok mağazalı (bağlantı ekranında shop_id + shop_secret, canlı doğrulama, AES-256-GCM ile şifreli erişim anahtarı) ve tek mağazalı mod; OAuth 2.1 (PKCE zorunlu, dinamik istemci kaydı).
+- Commit öncesi gizli bilgi taraması.

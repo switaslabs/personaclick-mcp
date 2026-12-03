@@ -13,6 +13,8 @@ import { dataFile } from "./paths.js";
 import { decide, PolicyError } from "./policy.js";
 import { log, redact } from "./redact.js";
 import { metaTools } from "./tools/meta.js";
+import { readTools } from "./tools/read.js";
+import { writeTools } from "./tools/write.js";
 import { annotations, type ToolDef } from "./tools/types.js";
 import { AUTHOR, AUTHOR_URL, NAME, UNOFFICIAL, UNOFFICIAL_NOTE, VERSION } from "./version.js";
 
@@ -35,7 +37,7 @@ export function bundledCatalog(): Catalog {
 export function instructions(cfg: Config): string {
   return `PersonaClick (kişiselleştirme, arama, öneri ve CRM platformu) için ${UNOFFICIAL.toLocaleLowerCase("tr")} MCP sunucusu — geliştiren: ${AUTHOR} (${AUTHOR_URL}). Bağlı mağaza: ${shortShopId(cfg.shopId)}
 - ${UNOFFICIAL_NOTE} Kullanıcı sorarsa bunu açıkça belirtin.
-- Kapsanmayan işlemler için personaclick_search_endpoints → personaclick_describe_endpoint → personaclick_call_endpoint.
+- Önce hazır araçları kullanın (personaclick_search, personaclick_zero_result_queries, personaclick_customer_profile, personaclick_segment_membership...). Kapsanmayan işlemler için personaclick_search_endpoints → personaclick_describe_endpoint → personaclick_call_endpoint.
 - shop_id ve shop_secret sunucu tarafından eklenir; asla istemeyin ya da göndermeyin.
 - Arama, öneri ve ürün listesi uçları did/sid ister; verilmezse sunucu anonim bir ziyaretçi oluşturur (sonuçlar kişiselleştirilmemiş olur).
 - Yazma işlemleri önce önizleme (dryRun) döner: önizlemeyi kullanıcıya gösterin, onaylarsa dryRun=false ile uygulayın.
@@ -46,7 +48,7 @@ export function instructions(cfg: Config): string {
 }
 
 export function buildTools(ctx: ExecContext): ToolDef[] {
-  const all = [...metaTools(ctx)];
+  const all = [...metaTools(ctx), ...readTools(ctx), ...writeTools(ctx)];
   // Yalnızca mevcut güvenlik politikasının izin verdiği araçları göster. Çağrılar yürütme anında ayrıca denetlenir.
   const seen = new Set<string>();
   return all.filter((t) => {

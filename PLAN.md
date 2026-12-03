@@ -145,10 +145,10 @@ Ortak kurallar:
 |---|---|---|---|
 | 0 | İskelet: Ticimax altyapısını kopyalayıp sadeleştirmek (SOAP kısmı çıkar, fetch client girer) | Derlenen, `server_info` dönen sunucu | ✅ 2 Aralık 2026 |
 | 1 | Katalog: `catalog/endpoints.json` (~45 uç) + genel araçlar | Tüm API'ye kontrollü erişim | ✅ 2 Aralık 2026 |
-| 2 | Hazır okuma araçları (1–12) | Brandys ile canlı okuma testi |  |
-| 3 | Yazma araçları (13–20) + dryRun / confirm / doğrulama okuması | Test segmenti ve test e-postasıyla canlı doğrulama |  |
+| 2 | Hazır okuma araçları (1–12) | Brandys ile canlı okuma testi | ✅ Kod ve testler 3 Aralık 2026; canlı test bekliyor |
+| 3 | Yazma araçları (13–20) + dryRun / confirm / doğrulama okuması | Test segmenti ve test e-postasıyla canlı doğrulama | ✅ Kod ve testler 3 Aralık 2026; canlı test bekliyor |
 | 4 | Vercel + OAuth bağlantı ekranı (TR) | Claude'a uzak bağlantı | Altyapı hazır (OAuth, Vercel uçları); deploy edilmedi |
-| 5 | README, SECURITY, NOTICE, CHANGELOG | Yayına hazır repo | NOTICE ve .env.example hazır |
+| 5 | README, SECURITY, NOTICE, CHANGELOG | Yayına hazır repo | ✅ 3 Aralık 2026 (Türkçe README) |
 
 ## 8. Açık sorular
 
@@ -173,3 +173,9 @@ Ortak kurallar:
 - `notifications.status`, `content.shop_reviews` (dokümanda POST + form).
 - Sorgu dizesindeki dizi parametrelerinin biçimi (`categories.list` → `exclude[]=`).
 - `/init` yanıtındaki alan adları (`did`, `seance`).
+
+**3 Aralık 2026: 2., 3. ve 5. aşamalar tamamlandı (canlı test hariç).**
+- 11 hazır okuma aracı (`src/tools/read.ts`) ve 8 hazır yazma aracı (`src/tools/write.ts`). Plandaki 12. madde (`subscription_changes`) dahil; `server_info` 0. aşamada yazılmıştı.
+- Toplam döndüren araçlar (`back_in_stock_demand`, kişi listesi istenmeyen `subscription_changes`) hassas uçları okur ama yalnızca sayı gösterir; bu yüzden hassas izin istemez (`aggregateOnly`).
+- 80 birim testi geçiyor. README tamamen Türkçe; SECURITY.md ve CHANGELOG.md eklendi.
+- Kalan: Brandys ile canlı test (6. bölüm) ve Vercel deploy.

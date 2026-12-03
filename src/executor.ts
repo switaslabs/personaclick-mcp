@@ -21,6 +21,12 @@ export interface CallOptions {
   confirm?: unknown;
   /** true = istek gönderilmez, önizleme döner. */
   dryRun?: boolean;
+  /**
+   * true = yanıt modele ham olarak değil, yalnızca kişisel veri içermeyen
+   * toplamlar olarak gösterilecek. Hassas OKUMA uçları bu durumda salt okuma
+   * sayılır. Yazma uçlarını etkilemez.
+   */
+  aggregateOnly?: boolean;
 }
 
 export interface DryRunResult {
@@ -102,7 +108,7 @@ export async function callEndpoint(ctx: ExecContext, ref: string, args: Record<s
     }
     return dryRun(ctx, ep, args, durum);
   }
-  checkPolicy(ctx, ep, args, opts.confirm);
+  if (!(opts.aggregateOnly && ep.risk === "sensitive" && ep.readOnly)) checkPolicy(ctx, ep, args, opts.confirm);
   return ctx.client.call(ep, ctx.catalog.allParams(ep), args);
 }
 

@@ -107,7 +107,7 @@ describe("araç listesi", () => {
   it("genel araçlar kayıtlı ve call_endpoint varsayılan olarak önizleme yapar", async () => {
     const { impl, calls } = ok();
     const { tools } = createServer(cfg({ mode: "write" }), { clientOptions: { fetch: impl } });
-    expect(tools.map((t) => t.name)).toEqual(["personaclick_server_info", "personaclick_search_endpoints", "personaclick_describe_endpoint", "personaclick_call_endpoint"]);
+    expect(tools.map((t) => t.name)).toEqual(expect.arrayContaining(["personaclick_server_info", "personaclick_search_endpoints", "personaclick_describe_endpoint", "personaclick_call_endpoint"]));
     const call = tools.find((t) => t.name === "personaclick_call_endpoint")!;
     const preview = await call.handler({ endpoint: "segments.add", args: { email: "a@b.com", segment_id: "7" } });
     expect(preview).toContain("onizleme");
