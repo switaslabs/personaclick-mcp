@@ -17,3 +17,13 @@
 - Kişisel verilerin maskelenmesi (`PERSONACLICK_MASK_PERSONAL_DATA`), `shop_secret`'ın tüm çıktılardan temizlenmesi.
 - Vercel'de uzak çalışma modu: çok mağazalı (bağlantı ekranında shop_id + shop_secret, canlı doğrulama, AES-256-GCM ile şifreli erişim anahtarı) ve tek mağazalı mod; OAuth 2.1 (PKCE zorunlu, dinamik istemci kaydı).
 - Commit öncesi gizli bilgi taraması.
+
+### Canlı testte düzeltilenler (3 Aralık 2026)
+
+- Arama özeti her sorguyu "düzeltildi" sayıyordu: `clarification` bir özellik bayrağıymış; düzeltme artık `search_query` / `search_query_original` farkından tespit ediliyor. Kategori ve marka toplamları adede göre sıralanıyor.
+- `content.shop_reviews` GET olarak düzeltildi; `recommend.block` doğrulandı.
+- `subscriptions.changes` olay ve kanal filtrelerindeki sabit değer listesi kaldırıldı (canlıda dokümanda olmayan değerler geliyor).
+- `personaclick_get_product` ham kayıt yerine özet döndürüyor (`raw: true` ile tamamı); stok/fiyat bildirimi abone sayıları eklendi.
+- `personaclick_back_in_stock_demand` ilk 15 ürün için ad, fiyat ve satış durumunu ekliyor; boş varyant özellikleri atlanıyor.
+- `personaclick_customer_profile` tanınmayan müşteride beş ayrı teknik hata yerine tek uyarı veriyor; bölümler sabit sırada.
+- Gösterilemeyen ürünlerde ve boş öneri bloklarında daha açıklayıcı mesajlar.

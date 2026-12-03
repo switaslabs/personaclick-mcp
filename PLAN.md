@@ -179,3 +179,10 @@ Ortak kurallar:
 - Toplam döndüren araçlar (`back_in_stock_demand`, kişi listesi istenmeyen `subscription_changes`) hassas uçları okur ama yalnızca sayı gösterir; bu yüzden hassas izin istemez (`aggregateOnly`).
 - 80 birim testi geçiyor. README tamamen Türkçe; SECURITY.md ve CHANGELOG.md eklendi.
 - Kalan: Brandys ile canlı test (6. bölüm) ve Vercel deploy.
+
+**3 Aralık 2026: Brandys ile canlı okuma testi yapıldı.**
+- Okuma araçlarının hepsi gerçek veriyle denendi; bulunan 7 sorun düzeltildi (ayrıntılar CHANGELOG'da).
+- Öneri bloğu kodları siteden bulundu: ana sayfa `119e9914…` (Son Gezdikleriniz), ürün sayfası `16d87289…` (Birlikte Alınanlar), `1c878b38…` (Benzer Ürünler), `2c62cbfd…` (Son Gezdikleriniz), kategori sayfası `b85ad7a1…` (Kategorinin Popülerleri).
+- Brandys'te NPS kullanılmıyor (kanal ve kategori listesi boş); NPS yanıt yapısı doğrulanamadı.
+- Öne çıkan veriler: 2 haftada 1.901 farklı sonuçsuz sorgu / 6.257 arama ("çizme" 244, "longchamp" 115, "new balance" 60...); son 30 günde 926 stok bildirimi aboneliği, en çok talep gören ürünlerin bir kısmı satışta değil.
+- Kalan: yazma testleri (test segmenti ve test e-postası gerekiyor) ve Vercel deploy.

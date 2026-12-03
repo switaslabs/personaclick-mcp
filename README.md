@@ -440,17 +440,25 @@ Claude Code OAuth destekler; komuttan sonra tarayıcıda aynı bağlantı ekran�
 
 ## Doğrulama durumu
 
-- Tüm araçlar ve güvenlik kuralları **80 birim testiyle** doğrulanmıştır. Testler sahte yanıtlarla çalışır ve gerçek bir PersonaClick hesabına bağlanmaz.
-- Katalogdaki aşağıdaki uçların istek biçimi dokümanda belirsizdir ve **canlı ortamda henüz doğrulanmamıştır** (`verified: false`). `personaclick_describe_endpoint` bu uçlar için uyarı gösterir:
+- Tüm araçlar ve güvenlik kuralları **81 birim testiyle** doğrulanmıştır. Testler sahte yanıtlarla çalışır ve gerçek bir PersonaClick hesabına bağlanmaz.
+- **Okuma araçları canlı bir mağazada (3 Aralık 2026) denenmiştir:** bağlantı doğrulama, oturum başlatma, tam ve anlık arama, toplu arama denetimi, sonuçsuz aramalar, öneri blokları (ürün ve kategori bağlamıyla), ürün bilgisi ve sayaçları, gösterilemeyen ürünler, kategori ağacı, müşteri profili, stok bildirimi talebi ve abonelik hareketleri. Canlı testte öğrenilenler:
+  - Arama yanıtındaki `clarification` alanı sorgunun düzeltildiğini değil, düzeltilmiş arama özelliğinin açık olduğunu gösterir. Düzeltme `search_query` ile `search_query_original` farkından anlaşılır.
+  - Mağaza yorumları (`content.shop_reviews`) dokümanda POST olarak geçse de GET ile çalışır.
+  - Abonelik olaylarında dokümanda olmayan değerler gelir (`api_manage`, `subscribe_for_product_available`, `hard_bounce`); bu yüzden olay ve kanal filtreleri sabit bir listeyle sınırlanmaz.
+  - Kategori `id` değerleri JavaScript'in güvenli tam sayı sınırını aşar; kategoriler `external_id` ile tanımlanır.
+  - "Son gezdikleriniz" gibi geçmişe dayalı öneri blokları anonim ziyaretçide boş döner.
+- **Henüz canlıda denenmeyenler:**
+  - Yazma araçları (bir test segmenti ve test e-postasıyla denenecek).
+  - NPS araçları: test edilen mağazada NPS kullanılmadığı için yanıt yapısı doğrulanamadı. NPS özeti birkaç olası alan adını dener.
+  - Katalogda `verified: false` işaretli uçlar. `personaclick_describe_endpoint` bu uçlar için uyarı gösterir:
 
   | Uç | Belirsizlik |
   |---|---|
-  | `recommend.block` | JS SDK'daki parametre adlarının (`item`, `category`, `exclude`...) REST'te de aynı olup olmadığı |
   | `nps.create`, `communications.create`, `communications.chat_log`, `import.categories_update` | Gövde biçimi (JSON ya da form) |
   | `communications.update` | Kayıt kimliğinin adreste mi gövdede mi gönderileceği |
-  | `notifications.status`, `content.shop_reviews` | İstek yöntemi ve yanıt biçimi |
+  | `notifications.status` | Yanıt biçimi |
 
-- Bazı yanıtların alan adları dokümanda tam tarif edilmemiştir (ör. NPS yanıtları, segment üyeliği). Hazır araçlar birkaç olası alan adını dener; tanımadıkları bir yapı gelirse `raw: true` (arama, öneri) ya da `personaclick_call_endpoint` ile ham yanıta bakabilirsiniz.
+- Hazır araçlar tanımadıkları bir yanıt yapısıyla karşılaşırsa `raw: true` (arama, öneri, ürün) ya da `personaclick_call_endpoint` ile ham yanıta bakabilirsiniz.
 
 ## Sorun giderme
 
@@ -461,6 +469,7 @@ Claude Code OAuth destekler; komuttan sonra tarayıcıda aynı bağlantı ekran�
 | "... işlemine izin verilmiyor: Sunucu salt-okuma modunda" | Yerelde `PERSONACLICK_MODE=write` yapın; uzak modda bağlayıcıyı kaldırıp yeniden bağlanırken yazma iznini seçin (sunucu tavanı izin veriyorsa). |
 | "... confirm=true ile tekrar çağırın" | İşlem açık onay gerektiriyor. Önizlemeyi okuyup asistana onay verin. |
 | Yazma aracı listede görünmüyor | Bağlantının izin düzeyi o aracı kapsamıyor. `personaclick_server_info` hangi izinlerin açık olduğunu gösterir. |
+| Öneri bloğu boş dönüyor | Geçmişe dayalı bloklar ("son gezdikleriniz", kişisel öneriler) anonim ziyaretçide boştur; gerçek bir `did` verin. Ürün/kategori bloklarında `item` ya da `category` verin. |
 | Arama sonuçları sitede gördüklerinizden farklı | Anonim ziyaretçi kullanılıyor; kişiselleştirme ve konum farkı olabilir. Gerçek bir `did` verin. |
 | "PersonaClick hız sınırına takıldı" (429) | Kısa süre bekleyin. Toplu denetimlerde daha az sorgu kullanın. |
 | Uzak sunucu 503 dönüyor | Ortam değişkenleri eksik ya da hatalı (ör. `MCP_SECRET_KEY` 32 karakterden kısa). Vercel loglarına bakın. |

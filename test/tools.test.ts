@@ -42,7 +42,7 @@ describe("arama araçları", () => {
   const full = {
     search_query: "elbise",
     products_total: 42,
-    clarification: false,
+    clarification: true, // canlıda her zaman true: özellik bayrağı
     products: [{ id: "1", name: "Siyah Elbise", brand: "Brandys", price_formatted: "899 TL", url: "https://x/1", old_price: 0 }],
     categories: [{ id: "c1", name: "Elbise", count: 40 }],
     brands: [{ name: "Brandys", count: 42 }],
@@ -60,9 +60,10 @@ describe("arama araçları", () => {
   });
 
   it("düzeltilmiş sorgu ve sınıflandırma", () => {
-    const s = summarizeSearch("elbse", { ...full, search_query: "elbise", clarification: true }, 3);
+    const s = summarizeSearch("elbse", { ...full, search_query: "elbise", search_query_original: "elbse" }, 3);
     expect(s.duzeltilmisSorgu).toBe("elbise");
     expect(verdict(s, 5)).toBe("düzeltildi");
+    expect(summarizeSearch("elbise", { ...full, search_query_original: "elbise" }, 3).duzeltilmisSorgu).toBeUndefined();
     expect(verdict(summarizeSearch("x", { products_total: 0, products: [] }, 3), 5)).toBe("sonuçsuz");
     expect(verdict(summarizeSearch("x", { products_total: 2, products: [{}, {}] }, 3), 5)).toBe("az sonuçlu");
     expect(verdict(summarizeSearch("kargo", { products_total: 0, search_query_redirects: [{ query: "kargo", redirect_link: "/kargo" }] }, 3), 5)).toBe("yönlendirme");
@@ -100,13 +101,13 @@ describe("ürün, öneri ve kategori araçları", () => {
     expect(await a.runJson("personaclick_recommendations", { code: "abc", item: "1" })).toMatchObject({ baslik: "Benzer", urunSayisi: 1, urunler: [{ id: "9", ad: "Gömlek" }] });
     expect(a.calls.find((c) => c.url.pathname === "/recommend/abc")!.url.searchParams.get("item")).toBe("1");
     const b = setup(cfg(), () => ({ recommends: [] }));
-    expect((await b.runJson("personaclick_recommendations", { code: "abc" })).not).toMatch(/Bağlam/);
+    expect((await b.runJson("personaclick_recommendations", { code: "abc" })).not).toMatch(/anonim ziyaretçi/);
   });
 
   it("ürün bilgisi ve sayaçlardan biri başarısız olsa da diğeri döner", async () => {
-    const { runJson } = setup(cfg(), (r) => (r.url.pathname === "/products/counters" ? new Response("{}", { status: 404 }) : { name: "Elbise" }));
+    const { runJson } = setup(cfg(), (r) => (r.url.pathname === "/products/counters" ? new Response("{}", { status: 404 }) : { name: "Elbise", is_available: true, price: "1399.5", image_url_resized: { 120: "x" } }));
     const r = await runJson("personaclick_get_product", { item_id: "1" });
-    expect(r.urun).toEqual({ name: "Elbise" });
+    expect(r.urun).toEqual({ id: "1", ad: "Elbise", fiyat: "1399.5", satistaMi: true });
     expect(r.istatistik.hata).toMatch(/404/);
   });
 
@@ -139,6 +140,18 @@ describe("müşteri profili", () => {
     expect(n.get("date_from")).toMatch(/^\d{4}-\d{2}-\d{2}$/);
   });
 
+  it("tanınmayan müşteride teknik hatalar tek uyarıya dönüşür", async () => {
+    const { runJson } = setup(cfg(), (r) => {
+      if (r.url.pathname === "/subscriptions/check") return { exists: false, email_invalid: true };
+      if (r.url.pathname === "/orders/by_user") return new Response(JSON.stringify({ status: "error", message: "Client not found" }), { status: 400 });
+      return new Response(JSON.stringify({ status: "error", message: "User is not found" }), { status: 404 });
+    });
+    const r = await runJson("personaclick_customer_profile", { email: "yok@example.com" });
+    expect(r.uyari).toMatch(/bulunamadı/);
+    expect(Object.keys(r)).toEqual(["uyari", "abonelik", "segmentler", "siparisler", "satinAlmaOlasiligi", "sonMesajlar"]);
+    expect(r.segmentler).toEqual({ yok: "Bu kimlikle kayıtlı müşteri yok." });
+  });
+
   it("kimlik yoksa hata verir", async () => {
     await expect(setup(cfg(), () => ({})).run("personaclick_customer_profile", {})).rejects.toThrow(/en az biri/);
   });
@@ -165,7 +178,7 @@ describe("NPS, talep ve abonelik hareketleri", () => {
     const rows = [
       { email: "a@x.com", sku: "S1", subscribed_at: "2026-11-01", properties: "Beden: M" },
       { email: "b@x.com", sku: "S1", subscribed_at: "2026-11-05", properties: "Beden: M" },
-      { email: "a@x.com", sku: "S1", subscribed_at: "2026-11-06" },
+      { email: "a@x.com", sku: "S1", subscribed_at: "2026-11-06", properties: {} },
       { phone: "905551112233", sku: "S2", subscribed_at: "2026-11-02" },
     ];
     const { run } = setup(cfg(), () => rows);
@@ -173,7 +186,8 @@ describe("NPS, talep ve abonelik hareketleri", () => {
     expect(text).not.toMatch(/@x\.com|905551112233|a\*\*\*/);
     const r = JSON.parse(text);
     expect(r.toplamAbonelik).toBe(4);
-    expect(r.urunler[0]).toMatchObject({ sku: "S1", kisiSayisi: 2, abonelikSayisi: 3, ilkAbonelik: "2026-11-01", sonAbonelik: "2026-11-06" });
+    expect(r.urunler[0]).toMatchObject({ sku: "S1", kisiSayisi: 2, abonelikSayisi: 3, ilkAbonelik: "2026-11-01", sonAbonelik: "2026-11-06", varyantlar: [{ deger: "Beden: M", adet: 2 }] });
+    expect(r.urunler[1].varyantlar).toBeUndefined();
   });
 
   it("abonelik hareketleri toplam döner; kişi listesi hassas izin ister", async () => {

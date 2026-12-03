@@ -1,7 +1,7 @@
 {
   "$comment": "PersonaClick REST API uç nokta kataloğu. https://reference-api.personaclick.com adresindeki dokümandan elle derlenmiştir. personaclick-mcp · Switas Consultancy (https://switas.com). 'verified': false olan uçların istek biçimi canlı ortamda henüz doğrulanmamıştır.",
   "source": "https://reference-api.personaclick.com",
-  "reviewed": "2026-12-02",
+  "reviewed": "2026-12-03",
   "groups": {
     "session": "Oturum başlatma",
     "recommend": "Ürün önerileri ve koleksiyonlar",
@@ -37,10 +37,20 @@
       "risk": "read",
       "title": "Oturum başlat",
       "doc": "Yeni bir ziyaretçi kimliği (did) ve oturum kimliği (seance) üretir; mağazanın arama, popup ve web push ayarlarını döndürür. Sunucu, did/sid isteyen uçlar için bunu kendisi çağırır.",
-      "fixed": { "v": "3" },
+      "fixed": {
+        "v": "3"
+      },
       "params": [
-        { "name": "did", "type": "string", "doc": "Var olan cihaz kimliği. Boş bırakılırsa yeni bir did üretilir." },
-        { "name": "tz", "type": "integer", "doc": "GMT'ye göre saat farkı (Türkiye için 3)." }
+        {
+          "name": "did",
+          "type": "string",
+          "doc": "Var olan cihaz kimliği. Boş bırakılırsa yeni bir did üretilir."
+        },
+        {
+          "name": "tz",
+          "type": "integer",
+          "doc": "GMT'ye göre saat farkı (Türkiye için 3)."
+        }
       ]
     },
     {
@@ -53,24 +63,97 @@
       "risk": "read",
       "title": "Öneri bloğu",
       "doc": "Bir öneri bloğunun ürünlerini döndürür. 'Benzer ürünler' ve 'Birlikte alınanlar' algoritmalarında item, kategori sayfası bloklarında category, arama bloklarında search_query zorunludur.",
-      "verified": false,
       "params": [
-        { "name": "code", "in": "path", "type": "string", "required": true, "doc": "Öneri bloğu kodu (panelde blok yönetiminde ya da sayfadaki data-recommender-code özniteliğinde)." },
-        { "name": "item", "type": "string", "doc": "Ürün kimliği." },
-        { "name": "category", "type": "string", "doc": "Kategori kimliği." },
-        { "name": "search_query", "type": "string", "doc": "Arama sorgusu." },
-        { "name": "exclude", "type": "csv", "doc": "Hariç tutulacak ürün kimlikleri." },
-        { "name": "limit", "type": "integer", "doc": "En fazla ürün sayısı." },
-        { "name": "page", "type": "integer", "doc": "Sayfa (varsayılan 1)." },
-        { "name": "locations", "type": "csv", "doc": "Lokasyon kimlikleri." },
-        { "name": "brands", "type": "csv", "doc": "Yalnızca bu markalar." },
-        { "name": "exclude_brands", "type": "csv", "doc": "Bu markalar hariç." },
-        { "name": "categories", "type": "csv", "doc": "Yalnızca bu kategoriler." },
-        { "name": "discount", "type": "boolean", "doc": "true = yalnızca indirimli ürünler." },
-        { "name": "extended", "type": "boolean", "doc": "true = ürünlerin tüm bilgileri (aksi halde yalnızca kimlikler)." },
-        { "name": "with_locations", "type": "boolean", "doc": "extended ile birlikte ürünün bulunduğu lokasyonlar." },
-        { "name": "prevent_shuffle", "type": "boolean", "doc": "true = ürünleri karıştırma." },
-        { "name": "resize_image", "type": "integer", "enum": [120, 140, 160, 180, 200, 220], "doc": "Görsel boyutu (px)." }
+        {
+          "name": "code",
+          "in": "path",
+          "type": "string",
+          "required": true,
+          "doc": "Öneri bloğu kodu (panelde blok yönetiminde ya da sayfadaki data-recommender-code özniteliğinde)."
+        },
+        {
+          "name": "item",
+          "type": "string",
+          "doc": "Ürün kimliği."
+        },
+        {
+          "name": "category",
+          "type": "string",
+          "doc": "Kategori kimliği."
+        },
+        {
+          "name": "search_query",
+          "type": "string",
+          "doc": "Arama sorgusu."
+        },
+        {
+          "name": "exclude",
+          "type": "csv",
+          "doc": "Hariç tutulacak ürün kimlikleri."
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "doc": "En fazla ürün sayısı."
+        },
+        {
+          "name": "page",
+          "type": "integer",
+          "doc": "Sayfa (varsayılan 1)."
+        },
+        {
+          "name": "locations",
+          "type": "csv",
+          "doc": "Lokasyon kimlikleri."
+        },
+        {
+          "name": "brands",
+          "type": "csv",
+          "doc": "Yalnızca bu markalar."
+        },
+        {
+          "name": "exclude_brands",
+          "type": "csv",
+          "doc": "Bu markalar hariç."
+        },
+        {
+          "name": "categories",
+          "type": "csv",
+          "doc": "Yalnızca bu kategoriler."
+        },
+        {
+          "name": "discount",
+          "type": "boolean",
+          "doc": "true = yalnızca indirimli ürünler."
+        },
+        {
+          "name": "extended",
+          "type": "boolean",
+          "doc": "true = ürünlerin tüm bilgileri (aksi halde yalnızca kimlikler)."
+        },
+        {
+          "name": "with_locations",
+          "type": "boolean",
+          "doc": "extended ile birlikte ürünün bulunduğu lokasyonlar."
+        },
+        {
+          "name": "prevent_shuffle",
+          "type": "boolean",
+          "doc": "true = ürünleri karıştırma."
+        },
+        {
+          "name": "resize_image",
+          "type": "integer",
+          "enum": [
+            120,
+            140,
+            160,
+            180,
+            200,
+            220
+          ],
+          "doc": "Görsel boyutu (px)."
+        }
       ]
     },
     {
@@ -83,13 +166,43 @@
       "title": "Ürün koleksiyonu",
       "doc": "Panelde tanımlı bir ürün koleksiyonunun ürünlerini döndürür.",
       "params": [
-        { "name": "id", "in": "path", "type": "string", "required": true, "doc": "Koleksiyon kimliği." },
-        { "name": "did", "type": "string", "doc": "Cihaz kimliği." },
-        { "name": "location", "type": "string", "doc": "Kullanıcının lokasyonu." },
-        { "name": "email", "type": "string", "doc": "Kullanıcının e-postası (kişiselleştirme için)." },
-        { "name": "phone", "type": "string", "doc": "Kullanıcının telefonu." },
-        { "name": "external_id", "type": "string", "doc": "Kullanıcının mağazadaki kimliği." },
-        { "name": "loyalty_id", "type": "string", "doc": "Sadakat kimliği." }
+        {
+          "name": "id",
+          "in": "path",
+          "type": "string",
+          "required": true,
+          "doc": "Koleksiyon kimliği."
+        },
+        {
+          "name": "did",
+          "type": "string",
+          "doc": "Cihaz kimliği."
+        },
+        {
+          "name": "location",
+          "type": "string",
+          "doc": "Kullanıcının lokasyonu."
+        },
+        {
+          "name": "email",
+          "type": "string",
+          "doc": "Kullanıcının e-postası (kişiselleştirme için)."
+        },
+        {
+          "name": "phone",
+          "type": "string",
+          "doc": "Kullanıcının telefonu."
+        },
+        {
+          "name": "external_id",
+          "type": "string",
+          "doc": "Kullanıcının mağazadaki kimliği."
+        },
+        {
+          "name": "loyalty_id",
+          "type": "string",
+          "doc": "Sadakat kimliği."
+        }
       ]
     },
     {
@@ -102,15 +215,46 @@
       "risk": "read",
       "title": "Anlık arama (instant search)",
       "doc": "Arama kutusuna yazarken gösterilen hızlı sonuçlar: ürünler, kategoriler, öneri sorguları, filtreler ve yönlendirmeler.",
-      "fixed": { "type": "instant_search" },
+      "fixed": {
+        "type": "instant_search"
+      },
       "params": [
-        { "name": "search_query", "type": "string", "required": true, "doc": "Arama sorgusu." },
-        { "name": "locations", "type": "csv", "doc": "Lokasyon kimlikleri." },
-        { "name": "search_scope", "type": "csv", "doc": "Döndürülecek alanların beyaz listesi." },
-        { "name": "excluded_merchants", "type": "csv", "doc": "Hariç tutulacak satıcılar." },
-        { "name": "excluded_brands", "type": "csv", "doc": "Hariç tutulacak markalar." },
-        { "name": "discount", "type": "boolean", "doc": "true = yalnızca indirimli, false = yalnızca indirimsiz." },
-        { "name": "collapse", "type": "boolean", "doc": "false = aynı group_id'li ürünleri ayrı göster." }
+        {
+          "name": "search_query",
+          "type": "string",
+          "required": true,
+          "doc": "Arama sorgusu."
+        },
+        {
+          "name": "locations",
+          "type": "csv",
+          "doc": "Lokasyon kimlikleri."
+        },
+        {
+          "name": "search_scope",
+          "type": "csv",
+          "doc": "Döndürülecek alanların beyaz listesi."
+        },
+        {
+          "name": "excluded_merchants",
+          "type": "csv",
+          "doc": "Hariç tutulacak satıcılar."
+        },
+        {
+          "name": "excluded_brands",
+          "type": "csv",
+          "doc": "Hariç tutulacak markalar."
+        },
+        {
+          "name": "discount",
+          "type": "boolean",
+          "doc": "true = yalnızca indirimli, false = yalnızca indirimsiz."
+        },
+        {
+          "name": "collapse",
+          "type": "boolean",
+          "doc": "false = aynı group_id'li ürünleri ayrı göster."
+        }
       ]
     },
     {
@@ -123,32 +267,150 @@
       "risk": "read",
       "title": "Tam arama (full search)",
       "doc": "Arama sonuç sayfası: ürünler, toplam sonuç, marka/kategori/fiyat/özel filtreler, düzeltilmiş arama (clarification) bilgisi.",
-      "fixed": { "type": "full_search" },
+      "fixed": {
+        "type": "full_search"
+      },
       "params": [
-        { "name": "search_query", "type": "string", "required": true, "doc": "Arama sorgusu." },
-        { "name": "limit", "type": "integer", "doc": "Sonuç sayısı." },
-        { "name": "offset", "type": "integer", "doc": "Atlanacak sonuç sayısı." },
-        { "name": "category_limit", "type": "integer", "doc": "Döndürülecek kategori filtresi sayısı." },
-        { "name": "brand_limit", "type": "integer", "doc": "Döndürülecek marka sayısı (varsayılan 1000)." },
-        { "name": "categories", "type": "csv", "doc": "Kategori filtresi." },
-        { "name": "brands", "type": "csv", "doc": "Marka filtresi." },
-        { "name": "merchants", "type": "csv", "doc": "Satıcı filtresi." },
-        { "name": "excluded_merchants", "type": "csv", "doc": "Hariç tutulacak satıcılar." },
-        { "name": "excluded_brands", "type": "csv", "doc": "Hariç tutulacak markalar." },
-        { "name": "locations", "type": "csv", "doc": "Lokasyon kimlikleri." },
-        { "name": "colors", "type": "csv", "doc": "Renk filtresi." },
-        { "name": "fashion_sizes", "type": "csv", "doc": "Beden filtresi." },
-        { "name": "exclude", "type": "csv", "doc": "Hariç tutulacak ürün kimlikleri." },
-        { "name": "filters", "type": "json", "doc": "Özel filtreler, ör. {\"renk\":[\"siyah\"]}." },
-        { "name": "filters_search_by", "type": "string", "enum": ["name", "quantity", "popularity"], "doc": "Filtre değerlerinin sıralaması." },
-        { "name": "price_min", "type": "number", "doc": "En düşük fiyat." },
-        { "name": "price_max", "type": "number", "doc": "En yüksek fiyat." },
-        { "name": "sort_by", "type": "string", "enum": ["popular", "price", "discount", "sales_rate", "date", "price_margin", "rating", "relevance"], "doc": "Sıralama ölçütü." },
-        { "name": "order", "type": "string", "enum": ["asc", "desc"], "doc": "Sıralama yönü (varsayılan desc)." },
-        { "name": "extended", "type": "boolean", "doc": "true önerilir: ürünlerin tüm alanları." },
-        { "name": "discount", "type": "boolean", "doc": "true = yalnızca indirimli, false = yalnızca indirimsiz." },
-        { "name": "collapse", "type": "boolean", "doc": "false = aynı group_id'li ürünleri ayrı göster." },
-        { "name": "email", "type": "string", "doc": "Kişiselleştirme için kullanıcı e-postası (yalnızca sunucudan sunucuya)." }
+        {
+          "name": "search_query",
+          "type": "string",
+          "required": true,
+          "doc": "Arama sorgusu."
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "doc": "Sonuç sayısı."
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "doc": "Atlanacak sonuç sayısı."
+        },
+        {
+          "name": "category_limit",
+          "type": "integer",
+          "doc": "Döndürülecek kategori filtresi sayısı."
+        },
+        {
+          "name": "brand_limit",
+          "type": "integer",
+          "doc": "Döndürülecek marka sayısı (varsayılan 1000)."
+        },
+        {
+          "name": "categories",
+          "type": "csv",
+          "doc": "Kategori filtresi."
+        },
+        {
+          "name": "brands",
+          "type": "csv",
+          "doc": "Marka filtresi."
+        },
+        {
+          "name": "merchants",
+          "type": "csv",
+          "doc": "Satıcı filtresi."
+        },
+        {
+          "name": "excluded_merchants",
+          "type": "csv",
+          "doc": "Hariç tutulacak satıcılar."
+        },
+        {
+          "name": "excluded_brands",
+          "type": "csv",
+          "doc": "Hariç tutulacak markalar."
+        },
+        {
+          "name": "locations",
+          "type": "csv",
+          "doc": "Lokasyon kimlikleri."
+        },
+        {
+          "name": "colors",
+          "type": "csv",
+          "doc": "Renk filtresi."
+        },
+        {
+          "name": "fashion_sizes",
+          "type": "csv",
+          "doc": "Beden filtresi."
+        },
+        {
+          "name": "exclude",
+          "type": "csv",
+          "doc": "Hariç tutulacak ürün kimlikleri."
+        },
+        {
+          "name": "filters",
+          "type": "json",
+          "doc": "Özel filtreler, ör. {\"renk\":[\"siyah\"]}."
+        },
+        {
+          "name": "filters_search_by",
+          "type": "string",
+          "enum": [
+            "name",
+            "quantity",
+            "popularity"
+          ],
+          "doc": "Filtre değerlerinin sıralaması."
+        },
+        {
+          "name": "price_min",
+          "type": "number",
+          "doc": "En düşük fiyat."
+        },
+        {
+          "name": "price_max",
+          "type": "number",
+          "doc": "En yüksek fiyat."
+        },
+        {
+          "name": "sort_by",
+          "type": "string",
+          "enum": [
+            "popular",
+            "price",
+            "discount",
+            "sales_rate",
+            "date",
+            "price_margin",
+            "rating",
+            "relevance"
+          ],
+          "doc": "Sıralama ölçütü."
+        },
+        {
+          "name": "order",
+          "type": "string",
+          "enum": [
+            "asc",
+            "desc"
+          ],
+          "doc": "Sıralama yönü (varsayılan desc)."
+        },
+        {
+          "name": "extended",
+          "type": "boolean",
+          "doc": "true önerilir: ürünlerin tüm alanları."
+        },
+        {
+          "name": "discount",
+          "type": "boolean",
+          "doc": "true = yalnızca indirimli, false = yalnızca indirimsiz."
+        },
+        {
+          "name": "collapse",
+          "type": "boolean",
+          "doc": "false = aynı group_id'li ürünleri ayrı göster."
+        },
+        {
+          "name": "email",
+          "type": "string",
+          "doc": "Kişiselleştirme için kullanıcı e-postası (yalnızca sunucudan sunucuya)."
+        }
       ]
     },
     {
@@ -173,26 +435,125 @@
       "title": "Ürün listesi",
       "doc": "Filtrelenebilir ürün listesi: marka/kategori/fiyat filtreleri, sıralama, sayfalama ve filtre toplamları.",
       "params": [
-        { "name": "limit", "type": "integer", "doc": "Sayfa başına ürün." },
-        { "name": "page", "type": "integer", "doc": "Sayfa." },
-        { "name": "categories", "type": "csv", "doc": "Kategori filtresi." },
-        { "name": "brands", "type": "csv", "doc": "Marka filtresi." },
-        { "name": "merchants", "type": "csv", "doc": "Satıcı filtresi." },
-        { "name": "locations", "type": "csv", "doc": "Lokasyon kimlikleri." },
-        { "name": "filters", "type": "json", "doc": "Özel filtreler, ör. {\"renk\":[\"siyah\"]}." },
-        { "name": "filters_search_by", "type": "string", "enum": ["name", "quantity", "popularity"], "doc": "Filtre değerlerinin sıralaması." },
-        { "name": "sort_by", "type": "string", "enum": ["price", "sales_rate", "date", "price_margin", "discount", "rating", "relevance", "popular"], "doc": "Sıralama ölçütü." },
-        { "name": "sort_dir", "type": "string", "enum": ["asc", "desc"], "doc": "Sıralama yönü." },
-        { "name": "price_min", "type": "number", "doc": "En düşük fiyat." },
-        { "name": "price_max", "type": "number", "doc": "En yüksek fiyat." },
-        { "name": "available", "type": "boolean", "doc": "true (varsayılan) = yalnızca stoktakiler." },
-        { "name": "discount", "type": "boolean", "doc": "true = yalnızca indirimli." },
-        { "name": "extended", "type": "boolean", "doc": "true = ek ürün alanları." },
-        { "name": "collapse", "type": "boolean", "doc": "true (varsayılan) = varyantları tek üründe topla." },
-        { "name": "with_locations", "type": "boolean", "doc": "Lokasyon bilgisi." },
-        { "name": "brand_limit", "type": "integer", "doc": "Döndürülecek marka sayısı." },
-        { "name": "category_limit", "type": "integer", "doc": "Döndürülecek kategori sayısı." },
-        { "name": "fashion_sizes", "type": "string", "doc": "Beden." }
+        {
+          "name": "limit",
+          "type": "integer",
+          "doc": "Sayfa başına ürün."
+        },
+        {
+          "name": "page",
+          "type": "integer",
+          "doc": "Sayfa."
+        },
+        {
+          "name": "categories",
+          "type": "csv",
+          "doc": "Kategori filtresi."
+        },
+        {
+          "name": "brands",
+          "type": "csv",
+          "doc": "Marka filtresi."
+        },
+        {
+          "name": "merchants",
+          "type": "csv",
+          "doc": "Satıcı filtresi."
+        },
+        {
+          "name": "locations",
+          "type": "csv",
+          "doc": "Lokasyon kimlikleri."
+        },
+        {
+          "name": "filters",
+          "type": "json",
+          "doc": "Özel filtreler, ör. {\"renk\":[\"siyah\"]}."
+        },
+        {
+          "name": "filters_search_by",
+          "type": "string",
+          "enum": [
+            "name",
+            "quantity",
+            "popularity"
+          ],
+          "doc": "Filtre değerlerinin sıralaması."
+        },
+        {
+          "name": "sort_by",
+          "type": "string",
+          "enum": [
+            "price",
+            "sales_rate",
+            "date",
+            "price_margin",
+            "discount",
+            "rating",
+            "relevance",
+            "popular"
+          ],
+          "doc": "Sıralama ölçütü."
+        },
+        {
+          "name": "sort_dir",
+          "type": "string",
+          "enum": [
+            "asc",
+            "desc"
+          ],
+          "doc": "Sıralama yönü."
+        },
+        {
+          "name": "price_min",
+          "type": "number",
+          "doc": "En düşük fiyat."
+        },
+        {
+          "name": "price_max",
+          "type": "number",
+          "doc": "En yüksek fiyat."
+        },
+        {
+          "name": "available",
+          "type": "boolean",
+          "doc": "true (varsayılan) = yalnızca stoktakiler."
+        },
+        {
+          "name": "discount",
+          "type": "boolean",
+          "doc": "true = yalnızca indirimli."
+        },
+        {
+          "name": "extended",
+          "type": "boolean",
+          "doc": "true = ek ürün alanları."
+        },
+        {
+          "name": "collapse",
+          "type": "boolean",
+          "doc": "true (varsayılan) = varyantları tek üründe topla."
+        },
+        {
+          "name": "with_locations",
+          "type": "boolean",
+          "doc": "Lokasyon bilgisi."
+        },
+        {
+          "name": "brand_limit",
+          "type": "integer",
+          "doc": "Döndürülecek marka sayısı."
+        },
+        {
+          "name": "category_limit",
+          "type": "integer",
+          "doc": "Döndürülecek kategori sayısı."
+        },
+        {
+          "name": "fashion_sizes",
+          "type": "string",
+          "doc": "Beden."
+        }
       ]
     },
     {
@@ -204,7 +565,14 @@
       "risk": "read",
       "title": "Ürün bilgisi",
       "doc": "Bir ürünün PersonaClick'teki adı, açıklaması, fiyatı, adresi ve görseli.",
-      "params": [{ "name": "item_id", "type": "string", "required": true, "doc": "Ürün kimliği." }]
+      "params": [
+        {
+          "name": "item_id",
+          "type": "string",
+          "required": true,
+          "doc": "Ürün kimliği."
+        }
+      ]
     },
     {
       "id": "products.counters",
@@ -215,7 +583,14 @@
       "risk": "read",
       "title": "Ürün istatistikleri",
       "doc": "Bir ürünün son 24 saat (daily) ve son 15 dakika (now) içindeki görüntülenme, sepete eklenme ve satın alma sayıları.",
-      "params": [{ "name": "item", "type": "string", "required": true, "doc": "Ürün kimliği." }]
+      "params": [
+        {
+          "name": "item",
+          "type": "string",
+          "required": true,
+          "doc": "Ürün kimliği."
+        }
+      ]
     },
     {
       "id": "products.not_widgetable",
@@ -237,7 +612,14 @@
       "risk": "read",
       "title": "Kullanıcının sepeti",
       "doc": "Bir cihazın (did) PersonaClick'in bildiği sepet içeriği.",
-      "params": [{ "name": "did", "type": "string", "required": true, "doc": "Cihaz kimliği." }]
+      "params": [
+        {
+          "name": "did",
+          "type": "string",
+          "required": true,
+          "doc": "Cihaz kimliği."
+        }
+      ]
     },
     {
       "id": "products.cart_clear",
@@ -249,7 +631,13 @@
       "risk": "destructive",
       "title": "Kullanıcının sepetini temizle",
       "doc": "Kullanıcının PersonaClick'teki sepetini boşaltır (terk edilmiş sepet tetikleyicilerini etkiler).",
-      "identity": ["email", "phone", "loyalty_id", "external_id", "telegram_id"],
+      "identity": [
+        "email",
+        "phone",
+        "loyalty_id",
+        "external_id",
+        "telegram_id"
+      ],
       "params": []
     },
     {
@@ -263,8 +651,18 @@
       "title": "Stoğa gelince haber ver aboneleri",
       "doc": "Tarih aralığında 'stoğa gelince haber ver' aboneliği bırakan kişiler (e-posta, telefon, ad) ve ürünler.",
       "params": [
-        { "name": "date_from", "type": "date", "required": true, "doc": "Başlangıç (YYYY-MM-DD)." },
-        { "name": "date_to", "type": "date", "required": true, "doc": "Bitiş (YYYY-MM-DD)." }
+        {
+          "name": "date_from",
+          "type": "date",
+          "required": true,
+          "doc": "Başlangıç (YYYY-MM-DD)."
+        },
+        {
+          "name": "date_to",
+          "type": "date",
+          "required": true,
+          "doc": "Bitiş (YYYY-MM-DD)."
+        }
       ]
     },
     {
@@ -278,8 +676,18 @@
       "title": "Fiyat düşünce haber ver aboneleri",
       "doc": "Tarih aralığında 'fiyat düşünce haber ver' aboneliği bırakan kişiler ve ürünler.",
       "params": [
-        { "name": "date_from", "type": "date", "required": true, "doc": "Başlangıç (YYYY-MM-DD)." },
-        { "name": "date_to", "type": "date", "required": true, "doc": "Bitiş (YYYY-MM-DD)." }
+        {
+          "name": "date_from",
+          "type": "date",
+          "required": true,
+          "doc": "Başlangıç (YYYY-MM-DD)."
+        },
+        {
+          "name": "date_to",
+          "type": "date",
+          "required": true,
+          "doc": "Bitiş (YYYY-MM-DD)."
+        }
       ]
     },
     {
@@ -291,8 +699,22 @@
       "risk": "read",
       "title": "Stok bildirimi aboneliği var mı",
       "doc": "Bir kullanıcının belirli bir ürün için 'stoğa gelince haber ver' aboneliği olup olmadığı.",
-      "identity": ["did", "external_id", "email", "phone", "loyalty_id", "telegram_id"],
-      "params": [{ "name": "item_id", "type": "string", "required": true, "doc": "Ürün kimliği." }]
+      "identity": [
+        "did",
+        "external_id",
+        "email",
+        "phone",
+        "loyalty_id",
+        "telegram_id"
+      ],
+      "params": [
+        {
+          "name": "item_id",
+          "type": "string",
+          "required": true,
+          "doc": "Ürün kimliği."
+        }
+      ]
     },
     {
       "id": "products.check_price_subscription",
@@ -303,8 +725,22 @@
       "risk": "read",
       "title": "Fiyat bildirimi aboneliği var mı",
       "doc": "Bir kullanıcının belirli bir ürün için 'fiyat düşünce haber ver' aboneliği olup olmadığı.",
-      "identity": ["did", "external_id", "email", "phone", "loyalty_id", "telegram_id"],
-      "params": [{ "name": "item_id", "type": "string", "required": true, "doc": "Ürün kimliği." }]
+      "identity": [
+        "did",
+        "external_id",
+        "email",
+        "phone",
+        "loyalty_id",
+        "telegram_id"
+      ],
+      "params": [
+        {
+          "name": "item_id",
+          "type": "string",
+          "required": true,
+          "doc": "Ürün kimliği."
+        }
+      ]
     },
     {
       "id": "categories.list",
@@ -314,12 +750,28 @@
       "auth": "secret",
       "risk": "read",
       "title": "Kategori ağacı",
-      "doc": "PersonaClick'teki kategori ağacı (id, external_id, ad, adres, üst kategori, alt kategoriler).",
+      "doc": "PersonaClick'teki kategori ağacı (id, external_id, ad, adres, üst kategori, alt kategoriler). Not: \"id\" alanı JavaScript'in güvenli tam sayı sınırını aşar; kategorileri external_id ile tanımlayın.",
       "params": [
-        { "name": "depth", "type": "integer", "doc": "0 = yalnızca kök kategoriler, 1 = kök + ilk seviye..." },
-        { "name": "exclude", "type": "array", "doc": "Hariç tutulacak kategori kimlikleri." },
-        { "name": "only_discount", "type": "boolean", "doc": "Yalnızca indirimli ürünü olan kategoriler." },
-        { "name": "locations", "type": "csv", "doc": "Lokasyon kimlikleri." }
+        {
+          "name": "depth",
+          "type": "integer",
+          "doc": "0 = yalnızca kök kategoriler, 1 = kök + ilk seviye..."
+        },
+        {
+          "name": "exclude",
+          "type": "array",
+          "doc": "Hariç tutulacak kategori kimlikleri."
+        },
+        {
+          "name": "only_discount",
+          "type": "boolean",
+          "doc": "Yalnızca indirimli ürünü olan kategoriler."
+        },
+        {
+          "name": "locations",
+          "type": "csv",
+          "doc": "Lokasyon kimlikleri."
+        }
       ]
     },
     {
@@ -333,13 +785,43 @@
       "title": "Kategori ürünleri ve filtreleri",
       "doc": "Bir kategori sayfasının ürünleri, markaları, fiyat aralığı ve dinamik filtreleri.",
       "params": [
-        { "name": "id", "in": "path", "type": "string", "required": true, "doc": "Kategori kimliği." },
-        { "name": "limit", "type": "integer", "doc": "Sayfa başına ürün." },
-        { "name": "page", "type": "integer", "doc": "Sayfa." },
-        { "name": "brands", "type": "csv", "doc": "Marka filtresi." },
-        { "name": "locations", "type": "csv", "doc": "Lokasyon kimlikleri." },
-        { "name": "filters", "type": "json", "doc": "Özel filtreler." },
-        { "name": "collapse", "type": "boolean", "doc": "Varyantları tek üründe topla." }
+        {
+          "name": "id",
+          "in": "path",
+          "type": "string",
+          "required": true,
+          "doc": "Kategori kimliği."
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "doc": "Sayfa başına ürün."
+        },
+        {
+          "name": "page",
+          "type": "integer",
+          "doc": "Sayfa."
+        },
+        {
+          "name": "brands",
+          "type": "csv",
+          "doc": "Marka filtresi."
+        },
+        {
+          "name": "locations",
+          "type": "csv",
+          "doc": "Lokasyon kimlikleri."
+        },
+        {
+          "name": "filters",
+          "type": "json",
+          "doc": "Özel filtreler."
+        },
+        {
+          "name": "collapse",
+          "type": "boolean",
+          "doc": "Varyantları tek üründe topla."
+        }
       ]
     },
     {
@@ -351,7 +833,11 @@
       "risk": "read",
       "title": "Abonelik durumu",
       "doc": "Bir kullanıcının kanal (e-posta, SMS, web push, mobil push) ve kampanya tipi (bulk, chain, transactional) bazında izinleri; e-postanın geçersiz, bounce, suppressed ya da kara listede olup olmadığı.",
-      "identity": ["email", "phone", "did"],
+      "identity": [
+        "email",
+        "phone",
+        "did"
+      ],
       "params": []
     },
     {
@@ -365,14 +851,46 @@
       "title": "Abonelik değişiklikleri",
       "doc": "Tarih aralığındaki abone olma, abonelikten çıkma, bounce, şikâyet ve kara liste olayları (kişi bazında).",
       "params": [
-        { "name": "from", "type": "date", "doc": "Başlangıç (YYYY-MM-DD, varsayılan dün)." },
-        { "name": "to", "type": "date", "doc": "Bitiş (YYYY-MM-DD, varsayılan bugün)." },
-        { "name": "event", "type": "string", "enum": ["subscribe", "unsubscribe", "hard_bounced", "complained", "blacklisted"], "doc": "Olay filtresi." },
-        { "name": "channel", "type": "string", "enum": ["email_feedback_processing", "api", "api_callback", "js_sdk", "mobile_sdk", "push_attributes", "auto_collector", "popup", "import", "crm", "bulk_sending", "transactional_sending", "unsubscribe_page", "resubscribe_page"], "doc": "Olayın kaynağı." },
-        { "name": "email", "type": "string", "doc": "Yalnızca bu e-posta." },
-        { "name": "phone", "type": "string", "doc": "Yalnızca bu telefon." },
-        { "name": "offset", "type": "integer", "doc": "Atlanacak kayıt." },
-        { "name": "limit", "type": "integer", "doc": "En fazla kayıt (en çok 20000)." }
+        {
+          "name": "from",
+          "type": "date",
+          "doc": "Başlangıç (YYYY-MM-DD, varsayılan dün)."
+        },
+        {
+          "name": "to",
+          "type": "date",
+          "doc": "Bitiş (YYYY-MM-DD, varsayılan bugün)."
+        },
+        {
+          "name": "event",
+          "type": "string",
+          "doc": "Olay filtresi. Canlıda görülen değerler: subscribe, unsubscribe, hard_bounced, hard_bounce, complained, blacklisted. \"hard_bounce\" filtresi hard_bounced kayıtlarını da getirir."
+        },
+        {
+          "name": "channel",
+          "type": "string",
+          "doc": "Olayın kaynağı. Canlıda görülen değerler: import, api_manage, subscribe_for_product_available, unsubscribe_page, resubscribe_page, email_feedback_processing, popup, crm, bulk_sending, transactional_sending."
+        },
+        {
+          "name": "email",
+          "type": "string",
+          "doc": "Yalnızca bu e-posta."
+        },
+        {
+          "name": "phone",
+          "type": "string",
+          "doc": "Yalnızca bu telefon."
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "doc": "Atlanacak kayıt."
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "doc": "En fazla kayıt (en çok 20000)."
+        }
       ]
     },
     {
@@ -385,20 +903,75 @@
       "risk": "external",
       "title": "Abonelik izinlerini değiştir",
       "doc": "Bir kullanıcının kanal ve kampanya tipi bazında iletişim izinlerini değiştirir. Gönderilmeyen izinler değişmez. Müşteriye gidecek mesajları doğrudan etkiler.",
-      "identity": ["email", "phone", "external_id", "telegram_id", "loyalty_id", "did"],
+      "identity": [
+        "email",
+        "phone",
+        "external_id",
+        "telegram_id",
+        "loyalty_id",
+        "did"
+      ],
       "params": [
-        { "name": "email_bulk", "type": "boolean", "doc": "E-posta toplu kampanyalar." },
-        { "name": "email_chain", "type": "boolean", "doc": "E-posta tetikleyici/zincir kampanyalar." },
-        { "name": "email_transactional", "type": "boolean", "doc": "E-posta işlemsel mesajlar." },
-        { "name": "sms_bulk", "type": "boolean", "doc": "SMS toplu kampanyalar." },
-        { "name": "sms_chain", "type": "boolean", "doc": "SMS tetikleyici/zincir kampanyalar." },
-        { "name": "sms_transactional", "type": "boolean", "doc": "SMS işlemsel mesajlar." },
-        { "name": "web_push_bulk", "type": "boolean", "doc": "Web push toplu kampanyalar." },
-        { "name": "web_push_chain", "type": "boolean", "doc": "Web push tetikleyici/zincir kampanyalar." },
-        { "name": "web_push_transactional", "type": "boolean", "doc": "Web push işlemsel mesajlar." },
-        { "name": "mobile_push_bulk", "type": "boolean", "doc": "Mobil push toplu kampanyalar." },
-        { "name": "mobile_push_chain", "type": "boolean", "doc": "Mobil push tetikleyici/zincir kampanyalar." },
-        { "name": "mobile_push_transactional", "type": "boolean", "doc": "Mobil push işlemsel mesajlar." }
+        {
+          "name": "email_bulk",
+          "type": "boolean",
+          "doc": "E-posta toplu kampanyalar."
+        },
+        {
+          "name": "email_chain",
+          "type": "boolean",
+          "doc": "E-posta tetikleyici/zincir kampanyalar."
+        },
+        {
+          "name": "email_transactional",
+          "type": "boolean",
+          "doc": "E-posta işlemsel mesajlar."
+        },
+        {
+          "name": "sms_bulk",
+          "type": "boolean",
+          "doc": "SMS toplu kampanyalar."
+        },
+        {
+          "name": "sms_chain",
+          "type": "boolean",
+          "doc": "SMS tetikleyici/zincir kampanyalar."
+        },
+        {
+          "name": "sms_transactional",
+          "type": "boolean",
+          "doc": "SMS işlemsel mesajlar."
+        },
+        {
+          "name": "web_push_bulk",
+          "type": "boolean",
+          "doc": "Web push toplu kampanyalar."
+        },
+        {
+          "name": "web_push_chain",
+          "type": "boolean",
+          "doc": "Web push tetikleyici/zincir kampanyalar."
+        },
+        {
+          "name": "web_push_transactional",
+          "type": "boolean",
+          "doc": "Web push işlemsel mesajlar."
+        },
+        {
+          "name": "mobile_push_bulk",
+          "type": "boolean",
+          "doc": "Mobil push toplu kampanyalar."
+        },
+        {
+          "name": "mobile_push_chain",
+          "type": "boolean",
+          "doc": "Mobil push tetikleyici/zincir kampanyalar."
+        },
+        {
+          "name": "mobile_push_transactional",
+          "type": "boolean",
+          "doc": "Mobil push işlemsel mesajlar."
+        }
       ]
     },
     {
@@ -412,8 +985,24 @@
       "title": "E-posta olayı bildir (unsubscribe / bounce / şikâyet / kara liste)",
       "doc": "Bir e-posta adresi için sistem olayı bildirir. complained ve blacklisted adresi kalıcı olarak gönderim dışı bırakır; geri almak panelden elle yapılır.",
       "params": [
-        { "name": "email", "type": "string", "required": true, "doc": "E-posta." },
-        { "name": "event", "type": "string", "required": true, "enum": ["unsubscribed", "hard_bounced", "complained", "blacklisted"], "doc": "Olay." }
+        {
+          "name": "email",
+          "type": "string",
+          "required": true,
+          "doc": "E-posta."
+        },
+        {
+          "name": "event",
+          "type": "string",
+          "required": true,
+          "enum": [
+            "unsubscribed",
+            "hard_bounced",
+            "complained",
+            "blacklisted"
+          ],
+          "doc": "Olay."
+        }
       ]
     },
     {
@@ -425,7 +1014,11 @@
       "risk": "read",
       "title": "Kullanıcının segmentleri",
       "doc": "Kullanıcının üye olduğu statik segmentler.",
-      "identity": ["email", "phone", "did"],
+      "identity": [
+        "email",
+        "phone",
+        "did"
+      ],
       "params": []
     },
     {
@@ -437,8 +1030,21 @@
       "risk": "read",
       "title": "Kullanıcı segmentte mi",
       "doc": "Kullanıcının belirli bir segmentin üyesi olup olmadığı.",
-      "identity": ["email", "phone", "external_id", "loyalty_id", "telegram_id"],
-      "params": [{ "name": "segment_id", "type": "integer", "required": true, "doc": "Segment kimliği." }]
+      "identity": [
+        "email",
+        "phone",
+        "external_id",
+        "loyalty_id",
+        "telegram_id"
+      ],
+      "params": [
+        {
+          "name": "segment_id",
+          "type": "integer",
+          "required": true,
+          "doc": "Segment kimliği."
+        }
+      ]
     },
     {
       "id": "segments.add",
@@ -450,8 +1056,18 @@
       "risk": "write",
       "title": "Kullanıcıyı segmente ekle",
       "doc": "Kullanıcıyı statik bir segmente ekler.",
-      "identity": ["email", "phone"],
-      "params": [{ "name": "segment_id", "type": "string", "required": true, "doc": "Segment kimliği." }]
+      "identity": [
+        "email",
+        "phone"
+      ],
+      "params": [
+        {
+          "name": "segment_id",
+          "type": "string",
+          "required": true,
+          "doc": "Segment kimliği."
+        }
+      ]
     },
     {
       "id": "segments.remove",
@@ -463,8 +1079,18 @@
       "risk": "write",
       "title": "Kullanıcıyı segmentten çıkar",
       "doc": "Kullanıcıyı statik bir segmentten çıkarır.",
-      "identity": ["email", "phone"],
-      "params": [{ "name": "segment_id", "type": "string", "required": true, "doc": "Segment kimliği." }]
+      "identity": [
+        "email",
+        "phone"
+      ],
+      "params": [
+        {
+          "name": "segment_id",
+          "type": "string",
+          "required": true,
+          "doc": "Segment kimliği."
+        }
+      ]
     },
     {
       "id": "audience.import",
@@ -477,16 +1103,35 @@
       "readOnly": false,
       "title": "Kitle importu",
       "doc": "Kullanıcı profillerini (iletişim bilgisi, ad, doğum günü, sadakat bilgisi, özel alanlar) toplu olarak içe aktarır, isteğe bağlı olarak bir segmente ekler. Her kayıtta email ya da phone zorunludur. Abonelik bayrakları (email_bulk vb.) gönderilirse işlem ayrıca müşteriye etki eden işlem izni ister.",
-      "externalFields": ["email_bulk", "email_chain", "email_transactional", "sms_bulk", "sms_chain", "sms_transactional", "web_push_bulk", "web_push_chain", "web_push_transactional", "mobile_push_bulk", "mobile_push_chain", "mobile_push_transactional"],
+      "externalFields": [
+        "email_bulk",
+        "email_chain",
+        "email_transactional",
+        "sms_bulk",
+        "sms_chain",
+        "sms_transactional",
+        "web_push_bulk",
+        "web_push_chain",
+        "web_push_transactional",
+        "mobile_push_bulk",
+        "mobile_push_chain",
+        "mobile_push_transactional"
+      ],
       "batchField": "audience",
       "params": [
-        { "name": "segment_id", "type": "integer", "doc": "Kullanıcıların ekleneceği segment." },
+        {
+          "name": "segment_id",
+          "type": "integer",
+          "doc": "Kullanıcıların ekleneceği segment."
+        },
         {
           "name": "audience",
           "type": "array",
           "required": true,
           "doc": "Kullanıcı nesneleri. Alanlar: email*, phone*, loyalty_id, external_id, telegram_id, loyalty_card_location, loyalty_status, loyalty_bonuses, loyalty_bonuses_to_next_level, gender (m/f), location, first_name, middle_name, last_name, age, birthday (YYYY-MM-DD), bought_something, kids [{gender, birthday}], auto [{brand, model, vds}], abonelik bayrakları (email_bulk...), mobile_token, mobile_token_platform ve paneldeki özel alanlar.",
-          "items": { "type": "object" }
+          "items": {
+            "type": "object"
+          }
         }
       ]
     },
@@ -501,7 +1146,17 @@
       "title": "E-postaları suppressed listesine al",
       "doc": "Listedeki tüm e-postaların e-posta aboneliğini kaldırır ve suppressed olarak işaretler. Geri almak panelden elle yapılır.",
       "batchField": "audience",
-      "params": [{ "name": "audience", "type": "array", "required": true, "doc": "[{\"email\": \"...\"}] biçiminde liste.", "items": { "type": "object" } }]
+      "params": [
+        {
+          "name": "audience",
+          "type": "array",
+          "required": true,
+          "doc": "[{\"email\": \"...\"}] biçiminde liste.",
+          "items": {
+            "type": "object"
+          }
+        }
+      ]
     },
     {
       "id": "audience.crm_bulk_search",
@@ -515,8 +1170,25 @@
       "title": "CRM toplu arama",
       "doc": "Sadakat kimliği ya da doğum günü listesine göre kullanıcı profillerini (e-posta, telefon, ad, yaş, cinsiyet...) döndürür. Doğum gününde en fazla 5 tarih işlenir.",
       "params": [
-        { "name": "by", "type": "string", "required": true, "enum": ["loyalty_id", "birthday"], "doc": "Kimlik türü." },
-        { "name": "ids", "type": "array", "required": true, "doc": "Kimlikler (birthday için YYYY-MM-DD).", "items": { "type": "string" } }
+        {
+          "name": "by",
+          "type": "string",
+          "required": true,
+          "enum": [
+            "loyalty_id",
+            "birthday"
+          ],
+          "doc": "Kimlik türü."
+        },
+        {
+          "name": "ids",
+          "type": "array",
+          "required": true,
+          "doc": "Kimlikler (birthday için YYYY-MM-DD).",
+          "items": {
+            "type": "string"
+          }
+        }
       ]
     },
     {
@@ -529,8 +1201,18 @@
       "title": "Son siparişin ürünleri",
       "doc": "Bir cihazın son siparişindeki ürünler (sipariş yoksa boş liste).",
       "params": [
-        { "name": "did", "type": "string", "required": true, "doc": "Cihaz kimliği." },
-        { "name": "sid", "type": "string", "required": true, "doc": "Oturum kimliği." }
+        {
+          "name": "did",
+          "type": "string",
+          "required": true,
+          "doc": "Cihaz kimliği."
+        },
+        {
+          "name": "sid",
+          "type": "string",
+          "required": true,
+          "doc": "Oturum kimliği."
+        }
       ]
     },
     {
@@ -542,8 +1224,20 @@
       "risk": "read",
       "title": "Kullanıcının siparişleri",
       "doc": "Kullanıcının PersonaClick'e iletilmiş siparişleri (tarihe göre artan).",
-      "identity": ["did", "email", "phone", "loyalty_id", "external_id"],
-      "params": [{ "name": "date_from", "type": "date", "doc": "Bu tarihten itibaren (YYYY-MM-DD)." }]
+      "identity": [
+        "did",
+        "email",
+        "phone",
+        "loyalty_id",
+        "external_id"
+      ],
+      "params": [
+        {
+          "name": "date_from",
+          "type": "date",
+          "doc": "Bu tarihten itibaren (YYYY-MM-DD)."
+        }
+      ]
     },
     {
       "id": "orders.purchase_probability",
@@ -554,7 +1248,13 @@
       "risk": "read",
       "title": "Satın alma olasılığı",
       "doc": "PersonaClick'in kullanıcının satın alma olasılığı tahmini.",
-      "identity": ["did", "email", "phone", "telegram_id", "loyalty_id"],
+      "identity": [
+        "did",
+        "email",
+        "phone",
+        "telegram_id",
+        "loyalty_id"
+      ],
       "params": []
     },
     {
@@ -589,10 +1289,26 @@
       "title": "NPS yanıtları",
       "doc": "NPS puanları ve yorumları; tarih, kanal ve kategoriye göre filtrelenebilir.",
       "params": [
-        { "name": "date_from", "type": "date", "doc": "Başlangıç." },
-        { "name": "date_to", "type": "date", "doc": "Bitiş." },
-        { "name": "channel", "type": "string", "doc": "Kanal kodu." },
-        { "name": "category", "type": "string", "doc": "Kategori kodu." }
+        {
+          "name": "date_from",
+          "type": "date",
+          "doc": "Başlangıç."
+        },
+        {
+          "name": "date_to",
+          "type": "date",
+          "doc": "Bitiş."
+        },
+        {
+          "name": "channel",
+          "type": "string",
+          "doc": "Kanal kodu."
+        },
+        {
+          "name": "category",
+          "type": "string",
+          "doc": "Kategori kodu."
+        }
       ]
     },
     {
@@ -606,14 +1322,48 @@
       "title": "NPS yanıtı kaydet",
       "doc": "Bir kullanıcının NPS puanını (1–10) ve yorumunu kaydeder.",
       "verified": false,
-      "identity": ["email", "phone", "loyalty_id", "did"],
+      "identity": [
+        "email",
+        "phone",
+        "loyalty_id",
+        "did"
+      ],
       "params": [
-        { "name": "channel", "type": "string", "required": true, "doc": "NPS kanal kodu." },
-        { "name": "category", "type": "string", "required": true, "doc": "NPS kategori kodu." },
-        { "name": "rate", "type": "integer", "required": true, "minimum": 1, "maximum": 10, "doc": "Puan (1–10)." },
-        { "name": "comment", "type": "string", "doc": "Yorum." },
-        { "name": "order_id", "type": "string", "doc": "İlgili sipariş." },
-        { "name": "sid", "type": "string", "doc": "did ile gönderiliyorsa oturum kimliği." }
+        {
+          "name": "channel",
+          "type": "string",
+          "required": true,
+          "doc": "NPS kanal kodu."
+        },
+        {
+          "name": "category",
+          "type": "string",
+          "required": true,
+          "doc": "NPS kategori kodu."
+        },
+        {
+          "name": "rate",
+          "type": "integer",
+          "required": true,
+          "minimum": 1,
+          "maximum": 10,
+          "doc": "Puan (1–10)."
+        },
+        {
+          "name": "comment",
+          "type": "string",
+          "doc": "Yorum."
+        },
+        {
+          "name": "order_id",
+          "type": "string",
+          "doc": "İlgili sipariş."
+        },
+        {
+          "name": "sid",
+          "type": "string",
+          "doc": "did ile gönderiliyorsa oturum kimliği."
+        }
       ]
     },
     {
@@ -625,13 +1375,41 @@
       "risk": "read",
       "title": "Kullanıcıya gönderilen mesajlar",
       "doc": "Bir kullanıcıya belirli tarihten bu yana gönderilen mesajlar (kanal ve tipe göre).",
-      "identity": ["phone", "email", "loyalty_id", "external_id"],
+      "identity": [
+        "phone",
+        "email",
+        "loyalty_id",
+        "external_id"
+      ],
       "params": [
-        { "name": "date_from", "type": "date", "required": true, "doc": "Bu tarihten bugüne (YYYY-MM-DD)." },
-        { "name": "type", "type": "csv", "required": true, "doc": "Mesaj tipleri: bulk, trigger, transactional, chain." },
-        { "name": "channel", "type": "csv", "required": true, "doc": "Kanallar: email, sms, web_push, mobile_push, telegram, WhatsApp." },
-        { "name": "page", "type": "integer", "doc": "Sayfa (varsayılan 1)." },
-        { "name": "limit", "type": "integer", "doc": "Sayfa başına kayıt (1–50, varsayılan 20)." }
+        {
+          "name": "date_from",
+          "type": "date",
+          "required": true,
+          "doc": "Bu tarihten bugüne (YYYY-MM-DD)."
+        },
+        {
+          "name": "type",
+          "type": "csv",
+          "required": true,
+          "doc": "Mesaj tipleri: bulk, trigger, transactional, chain."
+        },
+        {
+          "name": "channel",
+          "type": "csv",
+          "required": true,
+          "doc": "Kanallar: email, sms, web_push, mobile_push, telegram, WhatsApp."
+        },
+        {
+          "name": "page",
+          "type": "integer",
+          "doc": "Sayfa (varsayılan 1)."
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "doc": "Sayfa başına kayıt (1–50, varsayılan 20)."
+        }
       ]
     },
     {
@@ -645,8 +1423,24 @@
       "doc": "Bir mesajın (kod ile) durumu.",
       "verified": false,
       "params": [
-        { "name": "code", "in": "path", "type": "string", "required": true, "doc": "Mesaj kodu." },
-        { "name": "type", "type": "string", "required": true, "enum": ["bulk", "chain", "transactional"], "doc": "Mesaj tipi." }
+        {
+          "name": "code",
+          "in": "path",
+          "type": "string",
+          "required": true,
+          "doc": "Mesaj kodu."
+        },
+        {
+          "name": "type",
+          "type": "string",
+          "required": true,
+          "enum": [
+            "bulk",
+            "chain",
+            "transactional"
+          ],
+          "doc": "Mesaj tipi."
+        }
       ]
     },
     {
@@ -658,7 +1452,11 @@
       "risk": "read",
       "title": "İletişim kayıtları",
       "doc": "Kullanıcıyla yapılan iletişimlerin (çağrı merkezi, mağaza vb.) CRM kayıtları.",
-      "identity": ["phone", "email", "did"],
+      "identity": [
+        "phone",
+        "email",
+        "did"
+      ],
       "params": []
     },
     {
@@ -672,17 +1470,66 @@
       "title": "İletişim kaydı ekle",
       "doc": "Kullanıcıya bir CRM iletişim kaydı ekler.",
       "verified": false,
-      "identity": ["phone", "email", "did"],
+      "identity": [
+        "phone",
+        "email",
+        "did"
+      ],
       "params": [
-        { "name": "channel", "type": "string", "required": true, "doc": "İletişim kanalı." },
-        { "name": "event", "type": "string", "required": true, "doc": "Olay." },
-        { "name": "location_id", "type": "string", "required": true, "doc": "Lokasyon kimliği." },
-        { "name": "call_type", "type": "string", "required": true, "doc": "İletişim tipi." },
-        { "name": "call_theme", "type": "string", "required": true, "doc": "Konu." },
-        { "name": "subject_appeal", "type": "string", "required": true, "doc": "Alt konu." },
-        { "name": "comment", "type": "string", "required": true, "doc": "Not." },
-        { "name": "author_type", "type": "string", "required": true, "doc": "Kaydı oluşturan." },
-        { "name": "status", "type": "string", "required": true, "doc": "Dış sistemdeki durum." }
+        {
+          "name": "channel",
+          "type": "string",
+          "required": true,
+          "doc": "İletişim kanalı."
+        },
+        {
+          "name": "event",
+          "type": "string",
+          "required": true,
+          "doc": "Olay."
+        },
+        {
+          "name": "location_id",
+          "type": "string",
+          "required": true,
+          "doc": "Lokasyon kimliği."
+        },
+        {
+          "name": "call_type",
+          "type": "string",
+          "required": true,
+          "doc": "İletişim tipi."
+        },
+        {
+          "name": "call_theme",
+          "type": "string",
+          "required": true,
+          "doc": "Konu."
+        },
+        {
+          "name": "subject_appeal",
+          "type": "string",
+          "required": true,
+          "doc": "Alt konu."
+        },
+        {
+          "name": "comment",
+          "type": "string",
+          "required": true,
+          "doc": "Not."
+        },
+        {
+          "name": "author_type",
+          "type": "string",
+          "required": true,
+          "doc": "Kaydı oluşturan."
+        },
+        {
+          "name": "status",
+          "type": "string",
+          "required": true,
+          "doc": "Dış sistemdeki durum."
+        }
       ]
     },
     {
@@ -696,18 +1543,64 @@
       "title": "İletişim kaydını düzenle",
       "doc": "Var olan bir CRM iletişim kaydını günceller.",
       "verified": false,
-      "identity": ["phone", "email", "did"],
+      "identity": [
+        "phone",
+        "email",
+        "did"
+      ],
       "params": [
-        { "name": "id", "in": "path", "type": "string", "required": true, "doc": "İletişim kaydı kimliği." },
-        { "name": "channel", "type": "string", "doc": "İletişim kanalı." },
-        { "name": "event", "type": "string", "doc": "Olay." },
-        { "name": "location_id", "type": "string", "doc": "Lokasyon kimliği." },
-        { "name": "call_type", "type": "string", "doc": "İletişim tipi." },
-        { "name": "call_theme", "type": "string", "doc": "Konu." },
-        { "name": "subject_appeal", "type": "string", "doc": "Alt konu." },
-        { "name": "comment", "type": "string", "doc": "Not." },
-        { "name": "author_type", "type": "string", "doc": "Kaydı oluşturan." },
-        { "name": "status", "type": "string", "doc": "Dış sistemdeki durum." }
+        {
+          "name": "id",
+          "in": "path",
+          "type": "string",
+          "required": true,
+          "doc": "İletişim kaydı kimliği."
+        },
+        {
+          "name": "channel",
+          "type": "string",
+          "doc": "İletişim kanalı."
+        },
+        {
+          "name": "event",
+          "type": "string",
+          "doc": "Olay."
+        },
+        {
+          "name": "location_id",
+          "type": "string",
+          "doc": "Lokasyon kimliği."
+        },
+        {
+          "name": "call_type",
+          "type": "string",
+          "doc": "İletişim tipi."
+        },
+        {
+          "name": "call_theme",
+          "type": "string",
+          "doc": "Konu."
+        },
+        {
+          "name": "subject_appeal",
+          "type": "string",
+          "doc": "Alt konu."
+        },
+        {
+          "name": "comment",
+          "type": "string",
+          "doc": "Not."
+        },
+        {
+          "name": "author_type",
+          "type": "string",
+          "doc": "Kaydı oluşturan."
+        },
+        {
+          "name": "status",
+          "type": "string",
+          "doc": "Dış sistemdeki durum."
+        }
       ]
     },
     {
@@ -721,27 +1614,54 @@
       "title": "Sohbet kaydı ekle",
       "doc": "Dış bir canlı destek sisteminden sohbet kaydını kullanıcıya bağlar.",
       "verified": false,
-      "identity": ["phone", "email"],
+      "identity": [
+        "phone",
+        "email"
+      ],
       "params": [
-        { "name": "code", "type": "string", "required": true, "doc": "Sohbetin benzersiz kodu." },
-        { "name": "platform", "type": "string", "required": true, "enum": ["livetex"], "doc": "Platform." },
-        { "name": "data", "type": "object", "required": true, "doc": "Sohbetin ham verisi." }
+        {
+          "name": "code",
+          "type": "string",
+          "required": true,
+          "doc": "Sohbetin benzersiz kodu."
+        },
+        {
+          "name": "platform",
+          "type": "string",
+          "required": true,
+          "enum": [
+            "livetex"
+          ],
+          "doc": "Platform."
+        },
+        {
+          "name": "data",
+          "type": "object",
+          "required": true,
+          "doc": "Sohbetin ham verisi."
+        }
       ]
     },
     {
       "id": "content.shop_reviews",
       "group": "content",
-      "method": "POST",
+      "method": "GET",
       "path": "/reputation/shop",
-      "body": "form",
       "auth": "shop",
       "risk": "read",
       "title": "Mağaza yorumları",
-      "doc": "Mağaza hakkında toplanan yorumlar.",
-      "verified": false,
+      "doc": "Mağaza hakkında toplanan yorumlar. Dokümanda POST yazıyor; canlıda GET çalışıyor, POST 404 döner.",
       "params": [
-        { "name": "count", "type": "integer", "doc": "Yorum sayısı." },
-        { "name": "offset", "type": "integer", "doc": "Atlanacak yorum." }
+        {
+          "name": "count",
+          "type": "integer",
+          "doc": "Yorum sayısı."
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "doc": "Atlanacak yorum."
+        }
       ]
     },
     {
@@ -754,12 +1674,37 @@
       "title": "Slider bannerları",
       "doc": "Bir slider'ın ayarları ve bannerları (görsel, adres, deeplink, içerik).",
       "params": [
-        { "name": "code", "type": "string", "required": true, "doc": "Slider kodu." },
-        { "name": "tags", "type": "csv", "doc": "Banner etiketi filtresi." },
-        { "name": "did", "type": "string", "doc": "Cihaz kimliği (kişiselleştirme)." },
-        { "name": "email", "type": "string", "doc": "Kullanıcı e-postası (kişiselleştirme)." },
-        { "name": "phone", "type": "string", "doc": "Kullanıcı telefonu." },
-        { "name": "external_id", "type": "string", "doc": "Kullanıcı kimliği." }
+        {
+          "name": "code",
+          "type": "string",
+          "required": true,
+          "doc": "Slider kodu."
+        },
+        {
+          "name": "tags",
+          "type": "csv",
+          "doc": "Banner etiketi filtresi."
+        },
+        {
+          "name": "did",
+          "type": "string",
+          "doc": "Cihaz kimliği (kişiselleştirme)."
+        },
+        {
+          "name": "email",
+          "type": "string",
+          "doc": "Kullanıcı e-postası (kişiselleştirme)."
+        },
+        {
+          "name": "phone",
+          "type": "string",
+          "doc": "Kullanıcı telefonu."
+        },
+        {
+          "name": "external_id",
+          "type": "string",
+          "doc": "Kullanıcı kimliği."
+        }
       ]
     },
     {
@@ -773,9 +1718,28 @@
       "title": "Mobil push token kaydet",
       "doc": "Bir cihaz için mobil push token'ı kaydeder.",
       "params": [
-        { "name": "did", "type": "string", "required": true, "doc": "Cihaz kimliği." },
-        { "name": "platform", "type": "string", "required": true, "enum": ["ios", "android"], "doc": "Platform." },
-        { "name": "token", "type": "string", "required": true, "doc": "Push token." }
+        {
+          "name": "did",
+          "type": "string",
+          "required": true,
+          "doc": "Cihaz kimliği."
+        },
+        {
+          "name": "platform",
+          "type": "string",
+          "required": true,
+          "enum": [
+            "ios",
+            "android"
+          ],
+          "doc": "Platform."
+        },
+        {
+          "name": "token",
+          "type": "string",
+          "required": true,
+          "doc": "Push token."
+        }
       ]
     },
     {
@@ -791,8 +1755,20 @@
       "verified": false,
       "batchField": "categories",
       "params": [
-        { "name": "categories", "type": "array", "required": true, "doc": "Kategori nesneleri: id (dış kimlik), name, parent_id, url, alias.", "items": { "type": "object" } },
-        { "name": "webhook", "type": "string", "doc": "Güncelleme sonucunun bildirileceği https adresi." }
+        {
+          "name": "categories",
+          "type": "array",
+          "required": true,
+          "doc": "Kategori nesneleri: id (dış kimlik), name, parent_id, url, alias.",
+          "items": {
+            "type": "object"
+          }
+        },
+        {
+          "name": "webhook",
+          "type": "string",
+          "doc": "Güncelleme sonucunun bildirileceği https adresi."
+        }
       ]
     },
     {
@@ -806,7 +1782,17 @@
       "title": "Kategori sil",
       "doc": "Dış kimlikleri verilen kategorileri siler; diğerlerine dokunmaz.",
       "batchField": "categories",
-      "params": [{ "name": "categories", "type": "array", "required": true, "doc": "Silinecek kategorilerin dış kimlikleri.", "items": { "type": "string" } }]
+      "params": [
+        {
+          "name": "categories",
+          "type": "array",
+          "required": true,
+          "doc": "Silinecek kategorilerin dış kimlikleri.",
+          "items": {
+            "type": "string"
+          }
+        }
+      ]
     }
   ]
 }

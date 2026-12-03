@@ -35,13 +35,18 @@ export function summarizeSearch(query: string, r: unknown, productLimit: number)
   const redirects = findArray(isObj(r) ? r.search_query_redirects : undefined)
     .map((x) => defined({ sorgu: pick(x, "query"), adres: pick(x, "redirect_link"), mobil: pick(x, "deep_link") }))
     .filter((x) => Object.keys(x).length);
+  // Not: PersonaClick'in "clarification" alanı düzeltilmiş arama ÖZELLİĞİNİN açık olduğunu gösterir,
+  // sorgunun değiştirildiğini değil (canlıda doğru yazılmış sorgularda da true geliyor). Düzeltme,
+  // aranan sorgu (search_query) ile gönderilen sorgu (search_query_original) farkından anlaşılır.
   const returnedQuery = str(pick(r, "search_query"));
+  const originalQuery = str(pick(r, "search_query_original")) || query;
   const norm = (q: string) => q.toLocaleLowerCase("tr").replace(/\s+/g, " ").trim();
-  const corrected = (isObj(r) && r.clarification === true) || (returnedQuery !== "" && norm(returnedQuery) !== norm(query));
+  const corrected = returnedQuery !== "" && norm(returnedQuery) !== norm(originalQuery);
   const names = (key: string) =>
     findArray(isObj(r) ? r[key] : undefined)
-      .slice(0, 10)
-      .map((c) => defined({ ad: pick(c, "name", "value"), adet: pick(c, "count") }));
+      .map((c) => defined({ ad: pick(c, "name", "value"), adet: pick(c, "count") }))
+      .sort((a, b) => (num(b.adet) ?? 0) - (num(a.adet) ?? 0))
+      .slice(0, 10);
   const filters = findArray(isObj(r) ? r.filters : undefined)
     .slice(0, 15)
     .map((f) => {
@@ -242,7 +247,7 @@ export function readTools(ctx: ExecContext): ToolDef[] {
       const r = await callEndpoint(ctx, "recommend.block", defined({ code: a.code, item: a.item, category: a.category, search_query: a.search_query, limit: a.limit, exclude: a.exclude, did: a.did, extended: true }));
       if (a.raw === true) return out(r);
       const items = findArray(r, ["recommends", "products", "items"]);
-      return out(defined({ blok: a.code, baslik: pick(r, "title"), urunSayisi: items.length, urunler: items.map(productSummary), not: items.length ? undefined : "Blok ürün döndürmedi. Bağlam parametresi (item/category/search_query) gerekiyor olabilir." }));
+      return out(defined({ blok: a.code, baslik: pick(r, "title"), urunSayisi: items.length, urunler: items.map(productSummary), not: items.length ? undefined : "Blok ürün döndürmedi. Geçmişe dayalı bloklar (son gezilenler, kişisel öneriler) anonim ziyaretçide boş döner; gerçek bir ziyaretçinin did değerini verin. Ürün/kategori bloklarında bağlam (item/category/search_query) eksik olabilir ya da bu ürün için yeterli veri yoktur." }));
     },
   };
 
@@ -250,7 +255,12 @@ export function readTools(ctx: ExecContext): ToolDef[] {
     name: "personaclick_get_product",
     title: "Ürün bilgisi ve istatistikleri",
     description: "Bir ürünün PersonaClick'teki bilgisi ile son 24 saat ve son 15 dakikadaki görüntülenme, sepete eklenme ve satın alma sayıları.",
-    inputSchema: { type: "object", properties: { item_id: { type: "string", description: "Ürün kimliği (mağazadaki ürün ID'si)" } }, required: ["item_id"], additionalProperties: false },
+    inputSchema: {
+      type: "object",
+      properties: { item_id: { type: "string", description: "Ürün kimliği (mağazadaki ürün ID'si)" }, raw: { type: "boolean", description: "true = PersonaClick'teki ürün kaydının tamamı" } },
+      required: ["item_id"],
+      additionalProperties: false,
+    },
     risk: "read",
     readOnly: true,
     handler: async (a) => {
@@ -258,8 +268,16 @@ export function readTools(ctx: ExecContext): ToolDef[] {
       if (!id) throw new PolicyError("item_id zorunludur.");
       const [info, counters] = await Promise.allSettled([callEndpoint(ctx, "products.get", { item_id: id }), callEndpoint(ctx, "products.counters", { item: id })]);
       return out({
-        urun: info.status === "fulfilled" ? info.value : { hata: errMsg(info.reason) },
-        istatistik: counters.status === "fulfilled" ? defined({ son24Saat: pick(counters.value, "daily"), son15Dakika: pick(counters.value, "now"), ham: isObj(counters.value) && !counters.value.daily ? counters.value : undefined }) : { hata: errMsg(counters.reason) },
+        urun:
+          info.status !== "fulfilled"
+            ? { hata: errMsg(info.reason) }
+            : a.raw === true
+              ? info.value
+              : defined({ ...(productSummary({ id, ...(isObj(info.value) ? info.value : {}) }) as Obj), satistaMi: pick(info.value, "is_available"), kategoriler: findArray(isObj(info.value) ? info.value.categories : undefined).map((c) => pick(c, "name")).filter(Boolean) }),
+        istatistik:
+          counters.status === "fulfilled"
+            ? defined({ son24Saat: pick(counters.value, "daily"), son15Dakika: pick(counters.value, "now"), bildirimAboneleri: pick(counters.value, "triggers"), ham: isObj(counters.value) && !counters.value.daily ? counters.value : undefined })
+            : { hata: errMsg(counters.reason) },
       });
     },
   };
@@ -282,7 +300,7 @@ export function readTools(ctx: ExecContext): ToolDef[] {
         if (!pick(p, "image_url")) list.push("görsel yok");
         const imgErr = pick(p, "image_downloading_error");
         if (imgErr) list.push(`görsel indirilemedi: ${str(imgErr).slice(0, 80)}`);
-        return list.length ? list : ["neden belirtilmemiş"];
+        return list.length ? list : ["alanlar tam, PersonaClick neden belirtmedi (görsel henüz işlenmemiş olabilir)"];
       };
       const rows = items.map((p) => ({ id: pick(p, "uniqid", "id"), ad: pick(p, "name"), adres: pick(p, "url"), nedenler: reasons(p) }));
       const total = num(isObj(r) && isObj(r.data) ? r.data.total : pick(r, "total")) ?? items.length;
@@ -376,7 +394,19 @@ export function readTools(ctx: ExecContext): ToolDef[] {
             }
           }),
       );
-      return out(result);
+      // PersonaClick, tanımadığı müşteri için her uçta farklı hata verir; bunları tek uyarıda topla.
+      const notFound = /not found|bulunamadı|Can not create client/i;
+      const sub = result.abonelik;
+      const unknown = isObj(sub) && sub.exists === false;
+      const ordered: Obj = {};
+      for (const [k] of plan) {
+        const key = labels[k]!;
+        if (!(key in result)) continue;
+        const v = result[key];
+        ordered[key] = unknown && isObj(v) && typeof v.hata === "string" && notFound.test(v.hata) ? { yok: "Bu kimlikle kayıtlı müşteri yok." } : v;
+      }
+      if (unknown) return out({ uyari: "PersonaClick'te bu kimlikle kayıtlı bir müşteri bulunamadı. Kimliği (e-posta/telefon biçimi) kontrol edin.", ...ordered });
+      return out(ordered);
     },
   };
 
@@ -425,7 +455,7 @@ export function readTools(ctx: ExecContext): ToolDef[] {
     name: "personaclick_back_in_stock_demand",
     title: "Stok ve fiyat bildirimi talebi",
     description:
-      "'Stoğa gelince haber ver' ya da 'fiyat düşünce haber ver' aboneliklerini ürün bazında toplar: kaç kişi, ilk ve son abonelik tarihi, varyant özellikleri. Yalnızca sayılar döner, kişisel veri gösterilmez.",
+      "'Stoğa gelince haber ver' ya da 'fiyat düşünce haber ver' aboneliklerini ürün bazında toplar: kaç kişi, ilk ve son abonelik tarihi, varyant özellikleri; ilk 15 ürün için ad, fiyat ve şu an satışta olup olmadığı. Satışta olmayan ama talep gören ürünleri bulmak için kullanın. Yalnızca sayılar döner, kişisel veri gösterilmez.",
     inputSchema: {
       type: "object",
       properties: {
@@ -433,6 +463,7 @@ export function readTools(ctx: ExecContext): ToolDef[] {
         date_from: { type: "string", pattern: "^\\d{4}-\\d{2}-\\d{2}$", description: "Başlangıç (varsayılan 30 gün önce)" },
         date_to: { type: "string", pattern: "^\\d{4}-\\d{2}-\\d{2}$", description: "Bitiş (varsayılan bugün)" },
         limit: { type: "integer", minimum: 1, maximum: 500, description: "Gösterilecek ürün sayısı (varsayılan 30)" },
+        withProductInfo: { type: "boolean", description: "false = ilk 15 ürün için ad, fiyat ve satış durumu getirme (varsayılan true)" },
       },
       additionalProperties: false,
     },
@@ -454,13 +485,24 @@ export function readTools(ctx: ExecContext): ToolDef[] {
         if (at && at < g.ilk) g.ilk = at;
         if (at > g.son) g.son = at;
         const prop = pick(x, "properties");
-        if (prop) g.ozellik.push(typeof prop === "string" ? prop : JSON.stringify(prop));
+        const propText = typeof prop === "string" ? prop.trim() : prop && typeof prop === "object" && Object.keys(prop).length ? JSON.stringify(prop) : "";
+        if (propText && propText !== "{}") g.ozellik.push(propText);
         groups.set(sku, g);
       }
       const list = [...groups.values()]
         .sort((x, y) => y.kisiler.size - x.kisiler.size || y.abonelik - x.abonelik)
         .slice(0, num(a.limit) ?? 30)
         .map((g) => defined({ sku: g.sku, model: g.model, grup: g.grup, kisiSayisi: g.kisiler.size, abonelikSayisi: g.abonelik, ilkAbonelik: g.ilk === "9999" ? undefined : g.ilk, sonAbonelik: g.son || undefined, varyantlar: g.ozellik.length ? topCounts(g.ozellik, 5) : undefined }));
+      // İlk ürünlere ad, fiyat ve satış durumu eklenir (ürün başına bir okuma isteği).
+      const enrich = a.withProductInfo === false ? 0 : Math.min(list.length, 15);
+      await mapLimit(list.slice(0, enrich), 4, async (item) => {
+        try {
+          const p = await callEndpoint(ctx, "products.get", { item_id: str(item.sku) });
+          Object.assign(item, defined({ ad: pick(p, "name"), fiyat: pick(p, "price"), satistaMi: pick(p, "is_available") }));
+        } catch {
+          item.ad = "(PersonaClick'te bulunamadı)";
+        }
+      });
       return out({ tur: a.kind === "price" ? "fiyat düşünce haber ver" : "stoğa gelince haber ver", donem: { baslangic: from, bitis: to }, toplamAbonelik: rows.length, urunSayisi: groups.size, urunler: list });
     },
   };
